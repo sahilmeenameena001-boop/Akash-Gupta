@@ -29,10 +29,17 @@ npm run build     # dist/, then `npm run preview` on :4181
   `npm run photos` (Pillow) crops them, adds clarity and grain and maps them to the navy/cream duotone in
   `public/images/`. Credits are shown in the footer of every page.
 
+## Content
+Copy comes from `CONTENT/inex-akash-gupta-v4.json` (INEX research export, git-ignored because it carries internal
+metadata). Only blocks marked verified are used: the six practice areas, education, High Court matters and their
+procedure, values and LinkedIn. Inferred claims are left out until the client confirms them: Supreme Court
+appearances and SLPs, work in the chambers of a senior advocate, the judicial law clerk role, and the
+Placement Assistance Council.
+
 ## Open items (client to confirm or supply)
 - Portrait of Akash Gupta: set `site.portrait` once the photo is in `public/images/` (a placeholder shows now).
 - Phone, email, office address, WhatsApp, LinkedIn: empty values are hidden.
-- Practice areas: the template listed none, so eight common areas were written; confirm or change them.
+- The general-law FAQ answers on each practice page were written by us; worth a read by the advocate.
 - Forums: "District Courts, High Court and Supreme Court of India" is assumed; confirm.
 - Which logo direction (AG1, AG2 or AG3) the client prefers.
 - The template's other copy (CA team, financial advisory, Virtual CFO, AOR standing, "15+ years") belongs to the

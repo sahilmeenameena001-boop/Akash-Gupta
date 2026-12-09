@@ -2,7 +2,7 @@
 // Run with `npm run pages` (also runs automatically before `npm run dev` and `npm run build`).
 import { mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { site, values, forums, exhibits, preamble, steps, practice, faqs, disclaimer, credits } from '../src/content.mjs';
+import { site, values, statutes, hcMatters, hcSteps, forums, exhibits, preamble, steps, practice, faqs, disclaimer, credits } from '../src/content.mjs';
 import { LOGOS, NAME, NAME_VIEWBOX, CHAMBERS, CHAMBERS_VIEWBOX } from '../src/marks.js';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -106,7 +106,10 @@ const chrome = () => `${sprite()}
   </div>
   <p class="ld-count"><span data-ld-count>00</span></p>
 </div>
-<div class="shutter" aria-hidden="true">${'<i></i>'.repeat(SLATS)}</div>`;
+<div class="shutter" aria-hidden="true">${'<i></i>'.repeat(SLATS)}</div>
+<div class="progress" aria-hidden="true"><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><div class="cursor-ring"><span class="cursor-label"></span></div><div class="cursor-dot"></div></div>`;
 
 function header(path) {
   const on = (href) => (href === '/' ? path === '/' : path.startsWith(href));
@@ -230,15 +233,15 @@ const practiceIndex = (n, full = false) => `
   <div class="wrap">
     <div class="sec-head">
       <div>${eyebrow('Practice areas', n)}${title('h2', 'The <em>chapters</em> of the practice')}</div>
-      <p class="muted" data-reveal>Eight areas, one way of working: every matter is read closely, argued clearly and explained plainly.</p>
+      <p class="muted" data-reveal>Six areas, one way of working: every matter is read closely, argued clearly and explained plainly.</p>
     </div>
     <ol class="toc" data-toc>
       ${practice
         .map(
           (p, i) => `
-      <li><a class="toc-row" href="/practice/${p.slug}/" data-preview="/images/${p.image}.webp">
+      <li><a class="toc-row" href="/practice/${p.slug}/" data-cursor="Read" data-preview="/images/${p.image}.webp">
         <span class="toc-n">§ ${pad(i + 1)}</span>
-        <span class="toc-t">${esc(p.title)}</span>
+        <span class="toc-tt"><span class="toc-t">${esc(p.title)}</span><span class="toc-tag">${esc(p.tagline)}</span></span>
         <span class="toc-dots" aria-hidden="true"></span>
         <span class="toc-s">${esc(p.short)}</span>
         <span class="toc-ic">${arrow}</span>
@@ -273,7 +276,7 @@ const faqSection = (items, n, heading = 'Common <em>questions</em>') => `
 const founder = (n, more = false) => `
 <section class="founder">
   <div class="wrap fd-grid">
-    <figure class="fd-photo${site.portrait ? '' : ' is-empty'}" data-lit>
+    <figure class="fd-photo${site.portrait ? '' : ' is-empty'}" data-lit data-tilt>
       ${site.portrait ? `<img src="${site.portrait}" alt="${esc(site.name)}" loading="lazy" decoding="async">` : `<div class="fd-placeholder">${mark('fd-ph-mark')}<span>Portrait to follow</span></div>`}
       <span class="lit-slats" aria-hidden="true"></span>
     </figure>
@@ -282,7 +285,12 @@ const founder = (n, more = false) => `
       <h2 class="fd-name" data-split>${esc(site.name)}</h2>
       <p class="fd-role" data-reveal>${esc(site.role)}, ${esc(site.city)}</p>
       <p data-reveal>${esc(site.name)} leads the chambers and handles each matter personally, from the first conversation to the final order. His approach is simple: read everything, choose the remedy deliberately, and explain each step in plain language.</p>
-      ${more ? `<p data-reveal>The chambers acts for individuals, families and businesses in criminal, civil, family, property, commercial and constitutional matters, before the District Courts, the High Court and the Supreme Court of India.</p>` : ''}
+      ${more ? `<p data-reveal>The chambers acts for individuals and businesses in arbitration, cheque bounce, civil, commercial, criminal and constitutional matters, with much of its work before the High Court.</p>` : ''}
+      <dl class="fd-facts" data-reveal>
+        <div><dt>Education</dt><dd>${site.education.map(esc).join('<br>')}</dd></div>
+        <div><dt>Practice</dt><dd>${practice.map((p) => esc(p.title)).join(' · ')}</dd></div>
+        ${site.linkedin ? `<div><dt>Profile</dt><dd><a class="u-link" href="${site.linkedin}" target="_blank" rel="noopener">LinkedIn</a></dd></div>` : ''}
+      </dl>
       <ul class="fd-values" data-reveal>${values.map(([v]) => `<li>${v}</li>`).join('')}</ul>
       ${more ? '' : btn('/about/', 'About the chambers', 'outline')}
     </div>
@@ -324,6 +332,26 @@ const forumsSection = (n) => `
   </div>
 </section>`;
 
+const highCourt = (n) => `
+<section class="hc" data-theme="dark">
+  <div class="hc-glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head">
+      <div>${eyebrow('Before the High Court', n)}${title('h2', 'Where most of the <em>work is argued</em>')}</div>
+      <p class="muted" data-reveal>Four kinds of matter make up much of the practice before the High Court. Each moves through the same five stages.</p>
+    </div>
+    <div class="hc-grid">
+      ${hcMatters.map(([t, d], i) => `<article class="hc-card" data-tilt data-rise><span class="hc-n">${pad(i + 1)}</span><h3>${t}</h3><p>${d}</p><span class="hc-shine" aria-hidden="true"></span></article>`).join('')}
+    </div>
+    <div class="tl" data-timeline>
+      <svg class="tl-line" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C 120 4, 220 36, 340 20 S 560 4, 680 20 S 880 36, 1000 20"/></svg>
+      <ol class="tl-steps">
+        ${hcSteps.map(([t, d], i) => `<li class="tl-step"><span class="tl-dot"></span><span class="tl-n">${ROMAN[i]}</span><h4>${t}</h4><p>${d}</p></li>`).join('')}
+      </ol>
+    </div>
+  </div>
+</section>`;
+
 const words = (text) => text.split(/\s+/).map((w) => `<span class="w">${esc(w)}</span>`).join(' ');
 
 /* ---------- pages ---------- */
@@ -332,7 +360,7 @@ const add = (path, meta, body) => pages.push({ path, html: page({ ...meta, path 
 
 add(
   '/',
-  { id: 'home', title: `${site.firm} | ${site.role}, ${site.city}`, description: `${site.firm}, ${site.city}: criminal, civil, family, property, commercial and constitutional matters, with clear guidance at every step.` },
+  { id: 'home', title: `${site.firm} | ${site.role}, ${site.city}`, description: `${site.firm}, ${site.city}: arbitration, cheque bounce, civil, commercial, criminal and writ matters, with clear guidance at every step.` },
   `
 <section class="hero" data-theme="dark" data-hero>
   <div class="hero-media">
@@ -350,13 +378,24 @@ add(
   </div>
   <ul class="hero-values" data-hero-in>${values.map(([v]) => `<li>${v}</li>`).join('')}</ul>
   <p class="hero-caption" data-hero-in>Exhibit A · The Supreme Court of India, New Delhi</p>
+  <div class="hero-scroll" data-hero-in aria-hidden="true"><span>Scroll</span><i></i></div>
 </section>
 
 <section class="statement">
   <div class="wrap st-grid">
-    <div class="st-side">${eyebrow('The chambers', '01')}${mark('st-mark')}</div>
+    <div class="st-side">${eyebrow('The chambers', '01')}
+      <div class="ring" data-ring aria-hidden="true">
+        <svg class="ring-text" viewBox="0 0 200 200"><defs><path id="ring-path" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs><text><textPath href="#ring-path" textLength="512">${values.map(([v]) => v.toUpperCase()).join(' · ') + ' · '}</textPath></text></svg>
+        ${mark('ring-mark')}
+      </div>
+    </div>
     <p class="st-text" data-words>${words('A practice built on close reading, careful drafting and plain explanation, so that every client knows where they stand, what comes next, and why.')}</p>
   </div>
+</section>
+
+<section class="band" aria-label="Statutes the practice works with">
+  <div class="band-row" data-band="1">${[0, 1].map(() => `<div class="band-set">${statutes.map((t) => `<span>${esc(t)}</span><i>§</i>`).join('')}</div>`).join('')}</div>
+  <div class="band-row band-ghost" data-band="-1">${[0, 1].map(() => `<div class="band-set">${[...statutes].reverse().map((t) => `<span>${esc(t)}</span><i>§</i>`).join('')}</div>`).join('')}</div>
 </section>
 
 <section class="exhibits" data-exhibits>
@@ -370,7 +409,7 @@ add(
       ${exhibits
         .map(
           (e) => `
-      <figure class="ex" data-loupe>
+      <figure class="ex" data-loupe data-cursor="Look closer">
         <div class="ex-media">${img(e.image, `${e.title}, ${e.place}`)}<span class="lit-slats" aria-hidden="true"></span><span class="loupe" aria-hidden="true"></span></div>
         <figcaption>
           <span class="ex-tag">Exhibit ${e.label}</span>
@@ -399,7 +438,7 @@ ${practiceIndex('03')}
 
 ${founder('05')}
 
-${stepsSection('06')}
+${highCourt('06')}
 
 ${forumsSection('07')}
 
@@ -418,13 +457,13 @@ ${founder('01', true)}
   <div class="wrap">
     <div class="sec-head">
       <div>${eyebrow('Values', '02')}${title('h2', 'What the chambers <em>stands on</em>')}</div>
-      <p class="muted" data-reveal>Three commitments shape how every matter is run, from the first call to the final order.</p>
+      <p class="muted" data-reveal>Five commitments shape how every matter is run, from the first call to the final order.</p>
     </div>
     <div class="val-grid">
       ${values
         .map(
           ([t, d], i) => `
-      <article class="val" data-rise>
+      <article class="val" data-rise data-tilt>
         <span class="val-n">${ROMAN[i]}</span>
         <h3>${t}</h3>
         <p>${d}</p>
@@ -436,16 +475,18 @@ ${founder('01', true)}
   </div>
 </section>
 
-${stepsSection('03')}
+${highCourt('03')}
 
-${forumsSection('04')}`,
+${stepsSection('04')}
+
+${forumsSection('05')}`,
 );
 
 add(
   '/practice/',
   { id: 'practice', title: `Practice areas | ${site.firm}`, description: `Practice areas of the ${site.firm}: ${practice.map((p) => p.title).join(', ')}.` },
   `
-${pageHero('Practice areas', 'Eight chapters, <em>one standard.</em>', 'From Bail to boardroom contracts, every matter is prepared with the same care.', 'books', [[null, 'Practice']])}
+${pageHero('Practice areas', 'Six chapters, <em>one standard.</em>', 'From Bail to boardroom contracts, every matter is prepared with the same care.', 'books', [[null, 'Practice']])}
 ${practiceIndex('01', true)}
 ${faqSection(faqs, '02')}`,
 );
@@ -482,7 +523,7 @@ ${faqSection(p.faqs, '03')}
       ${next
         .map(
           (o) => `
-      <a class="na" href="/practice/${o.slug}/">
+      <a class="na" href="/practice/${o.slug}/" data-cursor="Open">
         ${lit(o.image, '', 'na-photo')}
         <span class="na-body"><span class="na-n">§ ${pad(practice.indexOf(o) + 1)}</span><span class="na-t">${esc(o.title)}</span><span class="na-ic">${arrow}</span></span>
       </a>`

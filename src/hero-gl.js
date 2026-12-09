@@ -46,6 +46,20 @@ void main() {
   vec3 col = mix(night, warm, clamp(light * 0.8, 0.0, 1.0));
   col += vec3(1.0, 0.93, 0.8) * light * 0.04;                  // dust glow in the beams
 
+  // Dust: motes drifting slowly upward, visible only where the light falls.
+  float dust = 0.0;
+  for (int k = 0; k < 2; k++) {
+    float fk = float(k);
+    vec2 g = vUv * vec2(ra, 1.0) * (34.0 + fk * 22.0) + vec2(fk * 7.3, -uTime * (0.35 + fk * 0.25));
+    vec2 id = floor(g), fr = fract(g) - 0.5;
+    float h = hash(id + fk * 13.1);
+    vec2 off = vec2(hash(id + 3.7), hash(id + 9.2)) - 0.5;
+    off += 0.25 * vec2(sin(uTime * 0.6 + h * 30.0), cos(uTime * 0.5 + h * 20.0));
+    float m = smoothstep(0.09 - fk * 0.03, 0.0, length(fr - off * 0.6)) * step(0.86, h);
+    dust += m * (0.6 + 0.4 * sin(uTime * 2.0 + h * 40.0));
+  }
+  col += vec3(1.0, 0.95, 0.85) * dust * light * 0.9;
+
   // Vignette and a breath of grain.
   float v = smoothstep(1.25, 0.35, length((vUv - 0.5) * vec2(1.1, 1.3)));
   col *= mix(0.55, 1.0, v);
