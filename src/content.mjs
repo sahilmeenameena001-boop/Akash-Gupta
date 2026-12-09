@@ -14,7 +14,9 @@ export const site = {
   tagline: 'Championing your cause, shaping the future.',
   sub: 'Modern legal solutions, with clear guidance at every step.',
   logo: 'ag3', // which of the three logo directions the site uses: ag1, ag2 or ag3 (see src/marks.js)
-  portrait: '', // e.g. '/images/akash-gupta.webp' once the client's photograph arrives
+  // The client's photographs (PHOTOS/CLIENT PHOTO, graded by scripts/photos.py).
+  portrait: '/images/ag-portrait.webp',
+  portraitAlt: '/images/ag-desk.webp',
   // Contact details: still to come from the client. Empty values are hidden on the site.
   phone: '',
   email: '',

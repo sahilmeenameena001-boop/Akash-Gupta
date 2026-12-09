@@ -150,7 +150,7 @@ const creditLine = ([what, who, url, lic, licUrl]) =>
 function footer() {
   return `
 <section class="cta" data-theme="dark">
-  ${lit('sc-portico', '', 'cta-photo')}
+  ${lit('ag-speaking', '', 'cta-photo')}
   <div class="wrap cta-inner">
     ${mark('cta-mark')}
     ${title('h2', 'Tell us about <em>your matter.</em>', 'cta-title')}
@@ -277,7 +277,7 @@ const founder = (n, more = false) => `
 <section class="founder">
   <div class="wrap fd-grid">
     <figure class="fd-photo${site.portrait ? '' : ' is-empty'}" data-lit data-tilt>
-      ${site.portrait ? `<img src="${site.portrait}" alt="${esc(site.name)}" loading="lazy" decoding="async">` : `<div class="fd-placeholder">${mark('fd-ph-mark')}<span>Portrait to follow</span></div>`}
+      ${site.portrait ? `<img src="${more && site.portraitAlt ? site.portraitAlt : site.portrait}" alt="${esc(site.name)}, ${esc(site.role)}" loading="lazy" decoding="async">` : `<div class="fd-placeholder">${mark('fd-ph-mark')}<span>Portrait to follow</span></div>`}
       <span class="lit-slats" aria-hidden="true"></span>
     </figure>
     <div class="fd-text">

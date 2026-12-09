@@ -75,3 +75,51 @@ def grade(name, box, mix, width, gamma):
 for n, args in PLAN.items():
     if (SRC / f'{n}.jpg').exists():
         grade(n, *args)
+
+
+# ---------- The client's own photographs (PHOTOS/CLIENT PHOTO) ----------
+# A gentler grade than the library: a neutral black-and-white mix (kind to skin), light clarity,
+# no vignette, and a soft split tone (navy shadows, warm highlights) so they sit with the rest.
+CLIENT = ROOT / 'PHOTOS' / 'CLIENT PHOTO'
+CLIENT_PLAN = {
+    # output name: (source file, crop box, width, gamma)
+    'ag-portrait': ('file (1).png', (0.0, 0.0, 1.0, 1.0), 1080, 0.95),
+    'ag-desk': ('file.png', (0.0, 0.0, 1.0, 1.0), 1080, 0.92),
+    'ag-speaking': ('file (2).png', (0.0, 0.08, 1.0, 0.78), 1080, 0.95),
+}
+SOFT = [(0.0, (18, 24, 38)), (0.35, (58, 66, 84)), (0.7, (178, 178, 176)), (1.0, (250, 246, 238))]
+
+
+def soft_ramp(v):
+    t = v / 255
+    for (a, ca), (b, cb) in zip(SOFT, SOFT[1:]):
+        if t <= b:
+            k = (t - a) / (b - a)
+            return tuple(round(x + (y - x) * k) for x, y in zip(ca, cb))
+    return SOFT[-1][1]
+
+
+SLUT = [soft_ramp(v) for v in range(256)]
+
+
+def grade_client(name, src, box, width, gamma):
+    im = Image.open(CLIENT / src).convert('RGB')
+    w, h = im.size
+    im = im.crop((int(box[0] * w), int(box[1] * h), int(box[2] * w), int(box[3] * h)))
+    if im.width > width:
+        im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+    g = im.convert('L', (0.30, 0.59, 0.11, 0))
+    g = ImageOps.autocontrast(g, cutoff=(0.3, 0.2))
+    g = g.filter(ImageFilter.UnsharpMask(radius=max(16, im.width // 70), percent=25, threshold=3))
+    g = g.filter(ImageFilter.UnsharpMask(radius=1.0, percent=45, threshold=3))
+    g = g.point([round(255 * ((v / 255) ** gamma)) for v in range(256)])
+    noise = Image.effect_noise(g.size, 6)
+    g = Image.blend(g, ImageChops.overlay(g, noise), 0.10)
+    out = Image.merge('RGB', tuple(g.point([c[i] for c in SLUT]) for i in range(3)))
+    out.save(OUT / f'{name}.webp', 'WEBP', quality=82, method=6)
+    print(name, out.size)
+
+
+for n, args in CLIENT_PLAN.items():
+    if (CLIENT / args[0]).exists():
+        grade_client(n, *args)

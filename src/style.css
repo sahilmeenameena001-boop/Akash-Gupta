@@ -348,7 +348,7 @@ html:not(.js) .faq-a { height: auto; }
 /* ---------- cta and footer ---------- */
 .cta { overflow: hidden; padding: clamp(110px, 14vw, 200px) 0; color: var(--cream); background: var(--ink); text-align: center; }
 .cta-photo { position: absolute; inset: 0; }
-.cta-photo img { filter: brightness(0.38); }
+.cta-photo img { filter: brightness(0.38); object-position: 50% 30%; }
 .cta-inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; }
 .cta-mark { width: 70px; height: 70px; margin-bottom: 30px; color: var(--brass-2); }
 .cta-title { color: var(--cream); font-size: clamp(2.6rem, 1.4rem + 4.4vw, 6rem); }
