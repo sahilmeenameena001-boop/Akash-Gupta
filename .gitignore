@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.vite/
+# Template export the brand colours and fonts came from (placeholder copy, not part of the site)
+_legacy-export/
+# Source photographs: library originals (see scripts/commons-credits.json) and, later, client photos
+PHOTOS/

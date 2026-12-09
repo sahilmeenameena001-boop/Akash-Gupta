@@ -1,0 +1,25 @@
+{
+  "name": "law-chambers-of-akash-gupta",
+  "version": "1.0.0",
+  "description": "Website for the Law Chambers of Akash Gupta",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "pages": "node scripts/build-pages.mjs",
+    "photos": "python -I scripts/photos.py",
+    "logo": "python -I scripts/extract-logo.py",
+    "predev": "npm run pages",
+    "dev": "vite",
+    "prebuild": "npm run pages",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.30",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2"
+  }
+}
