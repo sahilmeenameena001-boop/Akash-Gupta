@@ -192,13 +192,17 @@ function footer() {
     </details>
   </div>
 </footer>
-<div class="disclaimer" data-disclaimer role="dialog" aria-modal="true" aria-labelledby="dc-title" hidden>
+<div class="disclaimer" data-disclaimer data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="dc-title" hidden>
   <div class="dc-card">
-    ${mark('dc-mark')}
-    <h2 id="dc-title">Disclaimer</h2>
-    <p>${disclaimer[0]}</p>
-    <ul>${disclaimer.slice(1).map((d) => `<li>${d}</li>`).join('')}</ul>
-    <button type="button" class="btn btn-solid" data-disclaimer-agree>${roll('I agree')}<span class="btn-ic">${arrow}</span></button>
+    <div class="dc-body" data-lenis-prevent>
+      ${mark('dc-mark')}
+      <h2 id="dc-title">Disclaimer</h2>
+      <p>${disclaimer[0]}</p>
+      <ul>${disclaimer.slice(1).map((d) => `<li>${d}</li>`).join('')}</ul>
+    </div>
+    <div class="dc-foot">
+      <button type="button" class="btn btn-solid" data-disclaimer-agree>${roll('I agree')}<span class="btn-ic">${arrow}</span></button>
+    </div>
   </div>
 </div>`;
 }
